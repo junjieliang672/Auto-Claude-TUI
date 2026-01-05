@@ -1,0 +1,8 @@
+/* Minimal CSS for testing */
+$background: #0B0B0F;
+$foreground: #E6E6E6;
+
+Screen {
+    background: $background;
+    color: $foreground;
+}

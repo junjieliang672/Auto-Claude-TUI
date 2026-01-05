@@ -1,0 +1,801 @@
+/* Auto Claude TUI - Main Stylesheet
+ *
+ * This file defines the base styling, layout containers, and widget styles.
+ * It works with dark.tcss and light.tcss theme files for theming support.
+ *
+ * Textual CSS uses CamelCase selectors for widget types and CSS variables
+ * prefixed with $ for design tokens.
+ *
+ * Color variables are defined in theme files (dark.tcss, light.tcss).
+ */
+
+/* ============================================
+   Global Application Layout
+   ============================================ */
+
+/* Screen base styling */
+Screen {
+    layout: horizontal;
+    background: $background;
+    color: $foreground;
+}
+
+/* Main content area */
+#main-content {
+    width: 1fr;
+    height: 100%;
+    padding: 1;
+}
+
+/* Content containers */
+.content-container {
+    width: 100%;
+    height: 100%;
+    padding: 1;
+}
+
+.content-scroll {
+    width: 100%;
+    height: 100%;
+    scrollbar-gutter: stable;
+}
+
+/* ============================================
+   Header & Footer
+   ============================================ */
+
+Header {
+    background: $surface;
+    color: $foreground;
+    dock: top;
+    height: 1;
+}
+
+Footer {
+    background: $surface;
+    color: $text-muted;
+    dock: bottom;
+    height: 1;
+}
+
+/* ============================================
+   Common Layout Containers
+   ============================================ */
+
+/* Horizontal layout helper */
+.horizontal {
+    layout: horizontal;
+}
+
+/* Vertical layout helper */
+.vertical {
+    layout: vertical;
+}
+
+/* Grid layout helpers */
+.grid-2 {
+    layout: grid;
+    grid-size: 2;
+    grid-gutter: 1;
+}
+
+.grid-3 {
+    layout: grid;
+    grid-size: 3;
+    grid-gutter: 1;
+}
+
+.grid-4 {
+    layout: grid;
+    grid-size: 4;
+    grid-gutter: 1;
+}
+
+.grid-5 {
+    layout: grid;
+    grid-size: 5;
+    grid-gutter: 1;
+}
+
+/* Flex-like spacing helpers */
+.spacer {
+    width: 1fr;
+    height: 1fr;
+}
+
+.gap-1 {
+    margin: 1;
+}
+
+.gap-2 {
+    margin: 2;
+}
+
+/* ============================================
+   Card & Panel Components
+   ============================================ */
+
+/* Base card styling - matches frontend card-surface pattern */
+.card {
+    background: $surface;
+    border: solid $border;
+    padding: 1;
+    margin: 0 0 1 0;
+}
+
+.card-title {
+    text-style: bold;
+    color: $foreground;
+    margin-bottom: 1;
+}
+
+/* Panel styling for sections */
+.panel {
+    background: $panel;
+    border: solid $border;
+    padding: 1;
+}
+
+.panel-header {
+    background: $surface;
+    border-bottom: solid $border;
+    padding: 0 1;
+    height: 3;
+    content-align: left middle;
+}
+
+.panel-content {
+    padding: 1;
+}
+
+/* ============================================
+   Typography Classes
+   ============================================ */
+
+.text-primary {
+    color: $primary;
+}
+
+.text-secondary {
+    color: $secondary;
+}
+
+.text-muted {
+    color: $text-muted;
+}
+
+.text-success {
+    color: $success;
+}
+
+.text-warning {
+    color: $warning;
+}
+
+.text-error {
+    color: $error;
+}
+
+.text-info {
+    color: $info;
+}
+
+.text-bold {
+    text-style: bold;
+}
+
+.text-italic {
+    text-style: italic;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* Section headers */
+.section-header {
+    color: $text-muted;
+    text-style: bold;
+    padding: 1 0;
+    text-transform: uppercase;
+}
+
+/* ============================================
+   Button Variants
+   ============================================ */
+
+Button {
+    min-width: 10;
+    height: 3;
+    background: $surface;
+    color: $foreground;
+    border: solid $border;
+}
+
+Button:hover {
+    background: $surface-lighten-1;
+    border: solid $primary;
+}
+
+Button:focus {
+    border: solid $primary;
+}
+
+/* Primary button variant */
+Button.-primary,
+Button.primary {
+    background: $primary;
+    color: $primary-foreground;
+    border: solid $primary;
+}
+
+Button.-primary:hover,
+Button.primary:hover {
+    background: $primary-darken-1;
+}
+
+/* Success button variant */
+Button.-success,
+Button.success {
+    background: $success;
+    color: $success-foreground;
+    border: solid $success;
+}
+
+/* Warning button variant */
+Button.-warning,
+Button.warning {
+    background: $warning;
+    color: $warning-foreground;
+    border: solid $warning;
+}
+
+/* Error/Danger button variant */
+Button.-error,
+Button.error,
+Button.-danger,
+Button.danger {
+    background: $error;
+    color: $error-foreground;
+    border: solid $error;
+}
+
+/* Disabled button state */
+Button:disabled {
+    opacity: 0.5;
+}
+
+/* ============================================
+   Input & Form Elements
+   ============================================ */
+
+Input {
+    background: $input;
+    color: $foreground;
+    border: solid $border;
+    padding: 0 1;
+    height: 3;
+}
+
+Input:focus {
+    border: solid $primary;
+}
+
+Input.-invalid {
+    border: solid $error;
+}
+
+/* Select widget */
+Select {
+    background: $input;
+    color: $foreground;
+    border: solid $border;
+    height: 3;
+}
+
+Select:focus {
+    border: solid $primary;
+}
+
+/* Checkbox */
+Checkbox {
+    background: transparent;
+    padding: 0 1;
+}
+
+Checkbox:focus {
+    background: $surface-lighten-1;
+}
+
+/* Switch */
+Switch {
+    background: $surface;
+    height: 3;
+}
+
+Switch.-on {
+    background: $primary;
+}
+
+/* ============================================
+   Label & Static Text
+   ============================================ */
+
+Label {
+    color: $foreground;
+}
+
+Static {
+    color: $foreground;
+}
+
+/* ============================================
+   List & Navigation Items
+   ============================================ */
+
+ListView {
+    background: transparent;
+    scrollbar-gutter: stable;
+}
+
+ListItem {
+    padding: 0 1;
+    height: 3;
+}
+
+ListItem:hover {
+    background: $surface-lighten-1;
+}
+
+ListItem.-highlight,
+ListItem.--highlight {
+    background: $accent;
+}
+
+/* Option list for dropdowns */
+OptionList {
+    background: $surface;
+    border: solid $border;
+    padding: 0;
+}
+
+OptionList > .option-list--option {
+    padding: 0 1;
+}
+
+OptionList > .option-list--option-highlighted {
+    background: $surface-lighten-1;
+}
+
+/* ============================================
+   Tabbed Content
+   ============================================ */
+
+TabbedContent {
+    height: 100%;
+}
+
+TabbedContent ContentSwitcher {
+    height: 1fr;
+}
+
+TabPane {
+    height: 100%;
+    padding: 1;
+}
+
+Tabs {
+    background: $surface;
+    border-bottom: solid $border;
+}
+
+Tab {
+    background: transparent;
+    color: $text-muted;
+    padding: 0 2;
+    height: 3;
+}
+
+Tab:hover {
+    color: $foreground;
+    background: $surface-lighten-1;
+}
+
+Tab.-active {
+    color: $primary;
+    border-bottom: solid $primary;
+}
+
+/* ============================================
+   Modal Dialog Screens
+   ============================================ */
+
+ModalScreen {
+    align: center middle;
+    background: $background 60%;
+}
+
+/* Dialog container */
+.dialog {
+    background: $surface;
+    border: solid $border;
+    padding: 1;
+    width: 60;
+    max-height: 80%;
+}
+
+.dialog-title {
+    text-style: bold;
+    color: $foreground;
+    padding-bottom: 1;
+    border-bottom: solid $border;
+    margin-bottom: 1;
+}
+
+.dialog-content {
+    padding: 1 0;
+}
+
+.dialog-buttons {
+    layout: horizontal;
+    height: auto;
+    margin-top: 1;
+    padding-top: 1;
+    border-top: solid $border;
+    align: right middle;
+}
+
+.dialog-buttons Button {
+    margin-left: 1;
+}
+
+/* ============================================
+   Progress & Loading Indicators
+   ============================================ */
+
+ProgressBar {
+    height: 1;
+    background: $surface;
+    color: $primary;
+}
+
+ProgressBar Bar {
+    background: $primary;
+}
+
+/* Loading spinner placeholder */
+.loading {
+    content-align: center middle;
+    color: $text-muted;
+}
+
+/* ============================================
+   Data Tables
+   ============================================ */
+
+DataTable {
+    height: 100%;
+    background: $surface;
+    scrollbar-gutter: stable;
+}
+
+DataTable > .datatable--header {
+    background: $surface;
+    color: $text-muted;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: $accent;
+}
+
+DataTable > .datatable--hover {
+    background: $surface-lighten-1;
+}
+
+/* ============================================
+   Tree View
+   ============================================ */
+
+Tree {
+    background: transparent;
+    scrollbar-gutter: stable;
+}
+
+Tree > .tree--cursor {
+    background: $accent;
+}
+
+Tree > .tree--highlight {
+    background: $surface-lighten-1;
+}
+
+/* ============================================
+   Rule (Separator/Divider)
+   ============================================ */
+
+Rule {
+    color: $border;
+    margin: 1 0;
+}
+
+Rule.-vertical {
+    margin: 0 1;
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+
+/* Scrollbar track */
+Scrollbar {
+    background: $surface;
+}
+
+/* Scrollbar thumb */
+Scrollbar > .scrollbar--thumb {
+    background: $border;
+}
+
+Scrollbar > .scrollbar--thumb:hover {
+    background: $text-muted;
+}
+
+/* ============================================
+   Notification & Toast
+   ============================================ */
+
+Toast {
+    background: $surface;
+    border: solid $border;
+    color: $foreground;
+}
+
+Toast.-information {
+    border: solid $info;
+}
+
+Toast.-warning {
+    border: solid $warning;
+}
+
+Toast.-error {
+    border: solid $error;
+}
+
+/* ============================================
+   Status Badge Classes
+   ============================================ */
+
+.badge {
+    padding: 0 1;
+    min-width: 6;
+    text-align: center;
+}
+
+.badge-backlog {
+    background: $muted;
+    color: $text-muted;
+}
+
+.badge-in-progress {
+    background: $info;
+    color: $info-foreground;
+}
+
+.badge-ai-review {
+    background: $warning;
+    color: $warning-foreground;
+}
+
+.badge-human-review {
+    background: $purple;
+    color: $purple-foreground;
+}
+
+.badge-done {
+    background: $success;
+    color: $success-foreground;
+}
+
+/* ============================================
+   Kanban Column Styling
+   ============================================ */
+
+.kanban-column {
+    width: 1fr;
+    height: 100%;
+    background: $surface;
+    border: solid $border;
+    margin-right: 1;
+}
+
+.kanban-column:last-child {
+    margin-right: 0;
+}
+
+.kanban-column-header {
+    height: 3;
+    padding: 0 1;
+    border-bottom: solid $border;
+    content-align: left middle;
+}
+
+.kanban-column-content {
+    height: 1fr;
+    padding: 1;
+    scrollbar-gutter: stable;
+}
+
+/* Column status indicators */
+.kanban-column.-backlog .kanban-column-header {
+    border-top: tall $text-muted;
+}
+
+.kanban-column.-in-progress .kanban-column-header {
+    border-top: tall $info;
+}
+
+.kanban-column.-ai-review .kanban-column-header {
+    border-top: tall $warning;
+}
+
+.kanban-column.-human-review .kanban-column-header {
+    border-top: tall $purple;
+}
+
+.kanban-column.-done .kanban-column-header {
+    border-top: tall $success;
+}
+
+/* ============================================
+   Empty State Placeholder
+   ============================================ */
+
+.empty-state {
+    width: 100%;
+    height: 100%;
+    content-align: center middle;
+    color: $text-muted;
+}
+
+.empty-state-icon {
+    text-align: center;
+    margin-bottom: 1;
+}
+
+.empty-state-text {
+    text-align: center;
+    color: $text-muted;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+/* Display utilities */
+.hidden {
+    display: none;
+}
+
+/* Dimension utilities */
+.w-full {
+    width: 100%;
+}
+
+.h-full {
+    height: 100%;
+}
+
+.w-auto {
+    width: auto;
+}
+
+.h-auto {
+    height: auto;
+}
+
+/* Padding utilities */
+.p-0 {
+    padding: 0;
+}
+
+.p-1 {
+    padding: 1;
+}
+
+.p-2 {
+    padding: 2;
+}
+
+/* Margin utilities */
+.m-0 {
+    margin: 0;
+}
+
+.m-1 {
+    margin: 1;
+}
+
+.m-2 {
+    margin: 2;
+}
+
+.mb-1 {
+    margin-bottom: 1;
+}
+
+.mt-1 {
+    margin-top: 1;
+}
+
+/* Alignment utilities */
+.align-center {
+    align: center middle;
+}
+
+.align-left {
+    align: left middle;
+}
+
+.align-right {
+    align: right middle;
+}
+
+/* Border utilities */
+.border {
+    border: solid $border;
+}
+
+.border-primary {
+    border: solid $primary;
+}
+
+.border-none {
+    border: none;
+}
+
+/* Background utilities */
+.bg-surface {
+    background: $surface;
+}
+
+.bg-background {
+    background: $background;
+}
+
+.bg-primary {
+    background: $primary;
+}
+
+.bg-transparent {
+    background: transparent;
+}
+
+/* ============================================
+   Animation & Transitions
+   ============================================ */
+
+/* Focus ring styling */
+*:focus {
+    border: solid $primary;
+}
+
+/* Selection highlight */
+.selected {
+    background: $accent;
+}
+
+.highlighted {
+    background: $surface-lighten-1;
+}
+
+/* Active state */
+.-active,
+.active {
+    color: $primary;
+}

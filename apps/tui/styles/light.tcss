@@ -1,0 +1,302 @@
+/* Auto Claude TUI - Light Theme
+ *
+ * This theme provides a warm, professional light mode with:
+ * - Warm off-white backgrounds
+ * - Muted olive/yellow accent colors
+ * - Soft shadows and subtle borders
+ * - High contrast for readability
+ *
+ * Reference: apps/frontend/src/renderer/styles/globals.css (:root)
+ */
+
+/* ============================================
+   Core Design Token Variables
+   ============================================ */
+
+$background: #F2F2ED;
+$background-darken-1: #E8E8E3;
+$background-lighten-1: #FAFAF8;
+
+$foreground: #0B0B0F;
+$foreground-darken-1: #000000;
+
+/* Text colors */
+$text: #0B0B0F;
+$text-muted: #5C6974;
+$text-disabled: #9CA3AF;
+
+/* Surface colors - white card backgrounds */
+$surface: #FFFFFF;
+$surface-darken-1: #F2F2ED;
+$surface-lighten-1: #FFFFFF;
+$surface-lighten-2: #FFFFFF;
+
+/* Panel - slightly different surface for nested elements */
+$panel: #FAFAF8;
+$panel-darken-1: #F2F2ED;
+$panel-lighten-1: #FFFFFF;
+
+/* Primary accent - Muted olive/yellow */
+$primary: #A5A66A;
+$primary-darken-1: #92935C;
+$primary-darken-2: #7F804E;
+$primary-lighten-1: #B8B97C;
+$primary-foreground: #0B0B0F;
+
+/* Secondary colors */
+$secondary: #E8E8E3;
+$secondary-darken-1: #DEDED9;
+$secondary-lighten-1: #F2F2ED;
+$secondary-foreground: #0B0B0F;
+
+/* Accent - for highlights and selections */
+$accent: #EFEFE0;
+$accent-darken-1: #E5E5D6;
+$accent-lighten-1: #F5F5EC;
+$accent-foreground: #A5A66A;
+
+/* Muted - for disabled and less prominent elements */
+$muted: #EDEDE8;
+$muted-foreground: #5C6974;
+
+/* Input and form elements */
+$input: #FFFFFF;
+$input-focus: #F2F2ED;
+
+/* Border colors */
+$border: #DEDED9;
+$border-muted: #E8E8E3;
+
+/* Ring/focus color */
+$ring: #A5A66A;
+
+/* ============================================
+   Semantic Colors
+   ============================================ */
+
+/* Success - green */
+$success: #4EBE96;
+$success-darken-1: #3EA87E;
+$success-light: #E0F5ED;
+$success-foreground: #FFFFFF;
+
+/* Warning - yellow */
+$warning: #D2D714;
+$warning-darken-1: #BAC012;
+$warning-light: #F5F5D0;
+$warning-foreground: #0B0B0F;
+
+/* Error - rose/red */
+$error: #D84F68;
+$error-darken-1: #C43D56;
+$error-light: #FCE8EC;
+$error-foreground: #FFFFFF;
+
+/* Info - blue */
+$info: #479FFA;
+$info-darken-1: #3589E0;
+$info-light: #E8F4FF;
+$info-foreground: #FFFFFF;
+
+/* ============================================
+   Extended Semantic Colors
+   ============================================ */
+
+/* Purple - for human review / special actions */
+$purple: #A855F7;
+$purple-darken-1: #9645E0;
+$purple-light: #F3E8FF;
+$purple-foreground: #FFFFFF;
+
+/* Cyan - for terminals and code */
+$cyan: #06B6D4;
+$cyan-darken-1: #0891B2;
+$cyan-light: #CFFAFE;
+$cyan-foreground: #FFFFFF;
+
+/* Orange - for priorities */
+$orange: #F97316;
+$orange-darken-1: #EA580C;
+$orange-light: #FFEDD5;
+$orange-foreground: #FFFFFF;
+
+/* ============================================
+   Status Colors (Kanban Columns)
+   ============================================ */
+
+$status-backlog: #5C6974;
+$status-in-progress: #479FFA;
+$status-ai-review: #D2D714;
+$status-human-review: #A855F7;
+$status-done: #4EBE96;
+
+/* ============================================
+   Priority Colors
+   ============================================ */
+
+$priority-low: #5C6974;
+$priority-medium: #A5A66A;
+$priority-high: #F97316;
+$priority-urgent: #D84F68;
+
+/* ============================================
+   Complexity Colors
+   ============================================ */
+
+$complexity-simple: #4EBE96;
+$complexity-standard: #A5A66A;
+$complexity-complex: #F97316;
+$complexity-extreme: #D84F68;
+
+/* ============================================
+   Scrollbar Colors
+   ============================================ */
+
+$scrollbar-thumb: #CCCCCC;
+$scrollbar-thumb-hover: #AAAAAA;
+$scrollbar-track: transparent;
+
+/* ============================================
+   Light Theme Specific Overrides
+   ============================================ */
+
+/* Screen with warm background */
+Screen {
+    background: $background;
+    color: $foreground;
+}
+
+/* Header with subtle background */
+Header {
+    background: $surface;
+    color: $foreground;
+    border-bottom: solid $border;
+}
+
+/* Footer with border */
+Footer {
+    background: $surface;
+    color: $text-muted;
+    border-top: solid $border;
+}
+
+/* Cards with subtle shadow effect (using border) */
+.card {
+    background: $surface;
+    border: solid $border;
+}
+
+/* Input fields with border */
+Input {
+    background: $input;
+    border: solid $border;
+}
+
+Input:focus {
+    border: solid $primary;
+    background: $input-focus;
+}
+
+/* Buttons */
+Button {
+    background: $surface;
+    border: solid $border;
+    color: $foreground;
+}
+
+Button:hover {
+    background: $secondary;
+    border: solid $primary;
+}
+
+/* Primary buttons */
+Button.-primary,
+Button.primary {
+    background: $primary;
+    color: $primary-foreground;
+    border: solid $primary;
+}
+
+Button.-primary:hover,
+Button.primary:hover {
+    background: $primary-darken-1;
+}
+
+/* Toast notifications */
+Toast {
+    background: $surface;
+    border: solid $border;
+    color: $foreground;
+}
+
+/* Modal backdrop - lighter */
+ModalScreen {
+    background: $background 50%;
+}
+
+/* Dialog styling */
+.dialog {
+    background: $surface;
+    border: solid $border;
+}
+
+/* Data tables */
+DataTable {
+    background: $surface;
+}
+
+DataTable > .datatable--header {
+    background: $secondary;
+    color: $text;
+}
+
+/* List items */
+ListItem:hover {
+    background: $secondary;
+}
+
+ListItem.-highlight {
+    background: $accent;
+}
+
+/* Tabs */
+Tabs {
+    background: $surface;
+    border-bottom: solid $border;
+}
+
+Tab:hover {
+    background: $secondary;
+}
+
+Tab.-active {
+    color: $primary;
+    border-bottom: solid $primary;
+}
+
+/* Scrollbar styling for light theme */
+Scrollbar {
+    background: transparent;
+}
+
+Scrollbar > .scrollbar--thumb {
+    background: $scrollbar-thumb;
+}
+
+Scrollbar > .scrollbar--thumb:hover {
+    background: $scrollbar-thumb-hover;
+}
+
+/* Focus states */
+*:focus {
+    border: solid $ring;
+}
+
+/* Selection styling */
+.selected {
+    background: $accent;
+}
+
+.highlighted {
+    background: $secondary;
+}

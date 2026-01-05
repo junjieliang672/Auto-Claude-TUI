@@ -1,0 +1,198 @@
+/* Auto Claude TUI - Dark Theme (Oscura Midnight)
+ *
+ * This theme is based on the "Oscura Midnight" design system from the
+ * Auto Claude frontend. It features:
+ * - Near-black OLED-optimized backgrounds
+ * - Saturated yellow accent color for vibrant contrast
+ * - Subtle elevation through card surfaces
+ * - Muted semantic colors for dark mode readability
+ *
+ * Reference: apps/frontend/src/renderer/styles/globals.css (.dark)
+ */
+
+/* ============================================
+   Core Design Token Variables
+   ============================================ */
+
+$background: #0B0B0F;
+$background-darken-1: #070709;
+$background-lighten-1: #0F0F14;
+
+$foreground: #E6E6E6;
+$foreground-darken-1: #CCCCCC;
+
+/* Text colors */
+$text: #E6E6E6;
+$text-muted: #868F97;
+$text-disabled: #4A4A52;
+
+/* Surface colors - card backgrounds with subtle elevation */
+$surface: #121216;
+$surface-darken-1: #0E0E12;
+$surface-lighten-1: #1A1A1F;
+$surface-lighten-2: #222228;
+
+/* Panel - slightly different surface for nested elements */
+$panel: #0E0E12;
+$panel-darken-1: #0A0A0D;
+$panel-lighten-1: #14141A;
+
+/* Primary accent - Saturated yellow for vibrant contrast */
+$primary: #D6D876;
+$primary-darken-1: #C4C668;
+$primary-darken-2: #B0B25A;
+$primary-lighten-1: #E0E088;
+$primary-foreground: #0B0B0F;
+
+/* Secondary colors */
+$secondary: #1A1A1F;
+$secondary-darken-1: #121216;
+$secondary-lighten-1: #222228;
+$secondary-foreground: #E6E6E6;
+
+/* Accent - for highlights and selections */
+$accent: #2A2A1F;
+$accent-darken-1: #222218;
+$accent-lighten-1: #323226;
+$accent-foreground: #D6D876;
+
+/* Muted - for disabled and less prominent elements */
+$muted: #1A1A1F;
+$muted-foreground: #868F97;
+
+/* Input and form elements */
+$input: #1A1A1F;
+$input-focus: #232323;
+
+/* Border colors */
+$border: #232323;
+$border-muted: #1A1A1F;
+
+/* Ring/focus color */
+$ring: #D6D876;
+
+/* ============================================
+   Semantic Colors
+   ============================================ */
+
+/* Success - muted green */
+$success: #4EBE96;
+$success-darken-1: #3EA87E;
+$success-light: #1A2924;
+$success-foreground: #0B0B0F;
+
+/* Warning - yellow/lime */
+$warning: #D2D714;
+$warning-darken-1: #BAC012;
+$warning-light: #262618;
+$warning-foreground: #0B0B0F;
+
+/* Error - soft red */
+$error: #FF5C5C;
+$error-darken-1: #E54A4A;
+$error-light: #2A1A1A;
+$error-foreground: #0B0B0F;
+
+/* Info - blue */
+$info: #479FFA;
+$info-darken-1: #3589E0;
+$info-light: #1A2230;
+$info-foreground: #0B0B0F;
+
+/* ============================================
+   Extended Semantic Colors
+   ============================================ */
+
+/* Purple - for human review / special actions */
+$purple: #A855F7;
+$purple-darken-1: #9645E0;
+$purple-light: #2A1F2E;
+$purple-foreground: #0B0B0F;
+
+/* Cyan - for terminals and code */
+$cyan: #22D3EE;
+$cyan-darken-1: #1ABDD4;
+$cyan-light: #1A2A2E;
+$cyan-foreground: #0B0B0F;
+
+/* Orange - for priorities */
+$orange: #FB923C;
+$orange-darken-1: #E07E2A;
+$orange-light: #2A221A;
+$orange-foreground: #0B0B0F;
+
+/* ============================================
+   Status Colors (Kanban Columns)
+   ============================================ */
+
+$status-backlog: #868F97;
+$status-in-progress: #479FFA;
+$status-ai-review: #D2D714;
+$status-human-review: #A855F7;
+$status-done: #4EBE96;
+
+/* ============================================
+   Priority Colors
+   ============================================ */
+
+$priority-low: #868F97;
+$priority-medium: #D6D876;
+$priority-high: #FB923C;
+$priority-urgent: #FF5C5C;
+
+/* ============================================
+   Complexity Colors
+   ============================================ */
+
+$complexity-simple: #4EBE96;
+$complexity-standard: #D6D876;
+$complexity-complex: #FB923C;
+$complexity-extreme: #FF5C5C;
+
+/* ============================================
+   Scrollbar Colors
+   ============================================ */
+
+$scrollbar-thumb: #3A3A40;
+$scrollbar-thumb-hover: #4A4A52;
+$scrollbar-track: transparent;
+
+/* ============================================
+   Dark Theme Specific Overrides
+   ============================================ */
+
+/* Header and footer with slightly different surface */
+Header {
+    background: $surface-darken-1;
+    color: $foreground;
+}
+
+Footer {
+    background: $surface-darken-1;
+    color: $text-muted;
+}
+
+/* Toast notifications with border emphasis */
+Toast {
+    background: $surface-lighten-1;
+    border: solid $border;
+}
+
+/* Modal backdrop */
+ModalScreen {
+    background: $background 70%;
+}
+
+/* Focus states with ring color */
+*:focus {
+    border: solid $ring;
+}
+
+/* Scrollbar styling for dark theme */
+Scrollbar > .scrollbar--thumb {
+    background: $scrollbar-thumb;
+}
+
+Scrollbar > .scrollbar--thumb:hover {
+    background: $scrollbar-thumb-hover;
+}
