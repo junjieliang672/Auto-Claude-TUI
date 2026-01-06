@@ -442,11 +442,7 @@ class EmptyTerminalsState(Static):
         color: $text-muted;
     }
 
-    EmptyTerminalsState .empty-hint kbd {
-        padding: 0 1;
-        background: $surface;
-        border: solid $border;
-    }
+    /* NOTE: Textual CSS doesn't support HTML element selectors like 'kbd' */
     """
 
     def compose(self) -> ComposeResult:

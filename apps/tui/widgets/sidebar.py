@@ -283,7 +283,9 @@ class Sidebar(Widget):
         # Navigation section
         yield Static("PROJECT", id="nav-section-label")
 
-        with VerticalScroll(id="nav-container"):
+        # NOTE: can_focus=False prevents this from capturing keyboard events
+        # This allows app-level navigation shortcuts (k, a, n, etc.) to work
+        with VerticalScroll(id="nav-container", can_focus=False):
             for item in self.get_visible_nav_items():
                 is_active = item.id == self.active_view
                 is_disabled = not self.project_selected

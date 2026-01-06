@@ -718,7 +718,7 @@ class EmptyInsightsState(Widget):
                     yield Button(
                         truncate_text(suggestion, 50),
                         id=f"btn-{hash(suggestion)}",
-                        variant="outline",
+                        variant="default",
                         name=suggestion,
                     )
 
@@ -790,8 +790,12 @@ class ModelSelector(Widget):
             self.post_message(self.ModelChanged(str(event.value)))  # type: ignore
 
 
-class InsightsScreen(Screen):
+class InsightsScreen(Container):
     """AI Insights screen for codebase Q&A.
+
+    NOTE: Changed from Screen to Container so it can be mounted in the main
+    content area without capturing keyboard events. Screen classes are designed
+    for modal overlays (push_screen), not for embedded view switching.
 
     Provides an AI chat interface for:
     - Asking questions about the codebase
@@ -806,12 +810,14 @@ class InsightsScreen(Screen):
     - Escape: Close detail/sidebar
     """
 
-    BINDINGS = [
-        Binding("ctrl+n", "new_session", "New Chat", show=True),
-        Binding("ctrl+l", "clear_input", "Clear Input", show=False),
-        Binding("escape", "toggle_sidebar", "Toggle Sidebar", show=True),
-        Binding("ctrl+m", "toggle_model", "Switch Model", show=False),
-    ]
+    # TEMPORARILY DISABLED: These bindings were preventing app-level navigation
+    # shortcuts from working. Need to investigate proper binding priority.
+    # BINDINGS = [
+    #     Binding("ctrl+n", "new_session", "New Chat", show=True),
+    #     Binding("ctrl+l", "clear_input", "Clear Input", show=False),
+    #     Binding("escape", "toggle_sidebar", "Toggle Sidebar", show=True),
+    #     Binding("ctrl+m", "toggle_model", "Switch Model", show=False),
+    # ]
 
     DEFAULT_CSS = """
     InsightsScreen {
@@ -1144,11 +1150,24 @@ class InsightsScreen(Screen):
 
     def on_mount(self) -> None:
         """Handle mount event."""
-        # Focus input
-        try:
-            self.query_one("#input-message", Input).focus()
-        except Exception:
-            pass
+        # NOTE: Don't auto-focus input - it captures keyboard events
+        # and prevents app-level navigation shortcuts from working!
+        # Users can click on the input if they want to use it.
+        pass
+
+    def on_key(self, event) -> None:
+        """Handle key events - pass through navigation keys to app."""
+        # App-level navigation shortcuts that should NOT be consumed
+        navigation_keys = ['k', 'a', 'n', 'd', 'i', 'l', 'c', 'w', 'g', 'm', 's', 'q']
+
+        if event.key in navigation_keys:
+            # Don't consume the event - let it bubble up to the app
+            event.prevent_default = False
+            event.stop = False
+            # Don't call event.prevent() or event.stop()
+            return
+
+        # All other keys are handled normally by child widgets
 
     # ========================================
     # Actions

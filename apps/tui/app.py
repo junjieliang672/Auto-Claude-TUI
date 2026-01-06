@@ -310,21 +310,23 @@ class AutoClaudeApp(App):
     # K=Kanban, A=Terminals, N=Insights, D=Roadmap, I=Ideation
     # L=Changelog, C=Context, W=Worktrees, G=GitHub, S=Settings, Q=Quit
     BINDINGS = [
-        Binding("k", "switch_view('kanban')", "Kanban", show=True),
-        Binding("a", "switch_view('terminals')", "Terminals", show=True),
-        Binding("n", "switch_view('insights')", "Insights", show=True),
-        Binding("d", "switch_view('roadmap')", "Roadmap", show=True),
-        Binding("i", "switch_view('ideation')", "Ideation", show=True),
-        Binding("l", "switch_view('changelog')", "Changelog", show=True),
-        Binding("c", "switch_view('context')", "Context", show=True),
-        Binding("w", "switch_view('worktrees')", "Worktrees", show=True),
-        Binding("g", "switch_view('github')", "GitHub", show=True),
-        Binding("m", "switch_view('agent-tools')", "Agent Tools", show=False),
-        Binding("s", "open_settings", "Settings", show=True),
+        # NOTE: priority=True ensures these app-level navigation shortcuts
+        # work even when child widgets have focus
+        Binding("k", "switch_view('kanban')", "Kanban", show=True, priority=True),
+        Binding("a", "switch_view('terminals')", "Terminals", show=True, priority=True),
+        Binding("n", "switch_view('insights')", "Insights", show=True, priority=True),
+        Binding("d", "switch_view('roadmap')", "Roadmap", show=True, priority=True),
+        Binding("i", "switch_view('ideation')", "Ideation", show=True, priority=True),
+        Binding("l", "switch_view('changelog')", "Changelog", show=True, priority=True),
+        Binding("c", "switch_view('context')", "Context", show=True, priority=True),
+        Binding("w", "switch_view('worktrees')", "Worktrees", show=True, priority=True),
+        Binding("g", "switch_view('github')", "GitHub", show=True, priority=True),
+        Binding("m", "switch_view('agent-tools')", "Agent Tools", show=False, priority=True),
+        Binding("s", "open_settings", "Settings", show=True, priority=True),
         Binding("ctrl+n", "new_task", "New Task", show=False),
         Binding("ctrl+o", "open_project", "Open Project", show=False),
         Binding("ctrl+p", "add_project", "Add Project", show=False),
-        Binding("q", "quit", "Quit", show=True),
+        Binding("q", "quit", "Quit", show=True, priority=True),
     ]
 
     # Reactive state (replaces Zustand stores from React frontend)
@@ -489,18 +491,13 @@ class AutoClaudeApp(App):
 
     def _show_welcome_screen(self) -> None:
         """Show the welcome screen when no project is selected."""
-        projects = []
-        if self._project_store:
-            projects = list(self._project_store.projects)
+        # Pop back to default screen instead of pushing a new welcome screen
+        # This avoids the duplicate ID issue
+        while len(self._screen_stack) > 1:
+            self.pop_screen()
 
-        welcome_screen = WelcomeScreen(
-            projects=projects,
-            on_select_project=self._on_project_selected,
-            on_new_project=self.action_add_project,
-            on_open_project=self.action_open_project,
-            id="welcome-screen",
-        )
-        self.push_screen(welcome_screen)
+        # The welcome screen is shown in the main content area
+        # by the MainContent widget when active_view is None
 
     def _update_sidebar(self) -> None:
         """Update the sidebar widget state."""
@@ -530,11 +527,32 @@ class AutoClaudeApp(App):
             return
 
         try:
-            # Create screen with appropriate props based on view type
-            screen = self._create_screen_for_view(view, screen_class)
+            # FIXED: Don't use push_screen for views - it creates modal overlays
+            # that capture keyboard events. Instead, mount widgets in MainContent.
 
-            # Push the screen
-            self.push_screen(screen)
+            # Pop any existing view screens that were erroneously pushed
+            while len(self._screen_stack) > 1:
+                top_screen = self._screen_stack[-1]
+                if top_screen.id and top_screen.id.endswith('-screen'):
+                    self.pop_screen()
+                else:
+                    break
+
+            # Find the main content container
+            try:
+                main_content = self.query_one("#view-container", Container)
+            except Exception:
+                self.log.error("Could not find #view-container")
+                return
+
+            # Clear existing content
+            main_content.remove_children()
+
+            # Create screen widget (but don't push it!)
+            screen_widget = self._create_screen_for_view(view, screen_class)
+
+            # Mount it in the container instead
+            main_content.mount(screen_widget)
 
         except Exception as e:
             self.log.error(f"Failed to switch to view {view}: {e}")
@@ -586,11 +604,8 @@ class AutoClaudeApp(App):
         if view == self.active_view:
             return
 
-        # Check if project is required for this view
-        if self.active_project_id is None and view != "welcome":
-            self.notify("Please select a project first", severity="warning")
-            self._show_welcome_screen()
-            return
+        # REMOVED: Multi-project check - app now always uses CWD
+        # All views are accessible without project selection
 
         self.active_view = view
         self._switch_to_view(view)
@@ -612,9 +627,7 @@ class AutoClaudeApp(App):
 
     def action_new_task(self) -> None:
         """Open the new task creation wizard."""
-        if not self.active_project_id:
-            self.notify("Please select a project first", severity="warning")
-            return
+        # REMOVED: Multi-project check - app now always uses CWD
 
         wizard = TaskCreationWizard(
             project_id=self.active_project_id,

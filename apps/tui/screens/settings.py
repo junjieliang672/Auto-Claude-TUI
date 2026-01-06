@@ -38,8 +38,9 @@ from utils.backend import AppSettings, BackendClient, get_backend_client
 
 # Default values for settings
 DEFAULT_MODELS = ["sonnet", "opus", "haiku"]
-AVAILABLE_THEMES = [("dark", "Dark"), ("light", "Light")]
-AVAILABLE_LANGUAGES = [("en", "English"), ("fr", "French")]
+# Textual Select format: (display_text, value)
+AVAILABLE_THEMES = [("Dark", "dark"), ("Light", "light")]
+AVAILABLE_LANGUAGES = [("English", "en"), ("French", "fr")]
 
 
 class SettingRow(Static):
@@ -148,8 +149,10 @@ class GeneralTab(Container):
                 "The default AI model for new tasks",
                 classes="setting-description",
             )
+            # Textual Select format: (prompt, value) - display text first, value second
+            options = [(m.title(), m) for m in DEFAULT_MODELS]
             yield Select(
-                [(m, m.title()) for m in DEFAULT_MODELS],
+                options,
                 value=self._settings.default_model,
                 id="select-model",
             )
